@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SolarSmart - AI Solar Planning & Management</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.0/css/all.min.css">
+</head>
+
+<body>
+
+<!-- LOGIN PAGE -->
+
+<div class="login-page" id="loginPage">
+
+<div class="login-box">
+
+<h1><i class="fa-solid fa-solar-panel"></i> SolarSmart</h1>
+
+<p>AI Based Solar Planning, Management & Analytics</p>
+
+<div class="tab-buttons">
+
+<button id="loginTab" class="active">
+Login
+</button>
+
+<button id="signinTab">
+Sign In
+</button>
+
+</div>
+
+<!-- LOGIN FORM -->
+
+<form id="loginForm">
+
+<div class="input-box">
+
+<label>Name</label>
+
+<input
+type="text"
+id="name"
+placeholder="Enter your name"
+required>
+
+</div>
+
+<div class="input-box">
+
+<label>Email</label>
+
+<input
+type="email"
+id="loginEmail"
+placeholder="Enter email"
+required>
+
+</div>
+
+<div class="input-box">
+
+<label>Mobile Number</label>
+
+<input
+type="tel"
+id="mobile"
+placeholder="Enter mobile number"
+required>
+
+</div>
+
+<div class="input-box">
+
+<label>Create Password</label>
+
+<input
+type="password"
+id="loginPassword"
+placeholder="Create password"
+required>
+
+</div>
+
+<button
+type="submit"
+class="main-btn">
+
+Login
+
+</button>
+
+</form>
+
+<!-- SIGN IN FORM -->
+
+<form
+id="signinForm"
+style="display:none;">
+
+<div class="input-box">
+
+<label>Email</label>
+
+<input
+type="email"
+id="signinEmail"
+placeholder="Enter email">
+
+</div>
+
+<div class="input-box">
+
+<label>Password</label>
+
+<input
+type="password"
+id="signinPassword"
+placeholder="Enter password">
+
+</div>
+
+<button
+type="submit"
+class="main-btn">
+
+Sign In
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+<!-- ========================= -->
+
+<!-- MAIN APPLICATION -->
+
+<div
+class="app"
+id="mainApp"
+style="display:none;">
+
+<header>
+
+<div class="logo">
+
+<h2>
+
+<i class="fa-solid fa-solar-panel"></i>
+
+SolarSmart
+
+</h2>
+
+</div>
+
+<nav>
+
+<a href="#dashboard">
+
+Dashboard
+
+</a>
+
+<a href="#planning">
+
+Solar Planning
+
+</a>
+
+<a href="#management">
+
+Management
+
+</a>
+
+<a href="#complaint">
+
+Complaint
+
+</a>
+
+<a href="#analytics">
+
+Analytics
+
+</a>
+
+<a href="#carbon">
+
+Carbon
+
+</a>
+
+<button
+id="logoutBtn">
+
+Logout
+
+</button>
+
+</nav>
+
+</header>
+<!-- ================= DASHBOARD ================= -->
+
+<section id="dashboard" class="page active">
+
+<div class="welcome-card">
+
+<h1>☀ Welcome to SolarSmart</h1>
+
+<p>
+AI Based Solar Planning, Solar Management,
+Performance Analytics and Maintenance System
+</p>
+
+</div>
+
+<div class="dashboard-cards">
+
+<div class="card">
+
+<i class="fa-solid fa-solar-panel"></i>
+
+<h3>Total Solar Systems</h3>
+
+<h2 id="totalSystems">0</h2>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-bolt"></i>
+
+<h3>Today's Generation</h3>
+
+<h2 id="todayPower">0 kWh</h2>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-leaf"></i>
+
+<h3>Carbon Saved</h3>
+
+<h2 id="carbonSaved">0 Kg</h2>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-indian-rupee-sign"></i>
+
+<h3>Total Savings</h3>
+
+<h2 id="moneySaved">₹0</h2>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= SOLAR PLANNING ================= -->
+
+<section id="planning" class="page">
+
+<h2>Solar Planning</h2>
+
+<div class="form-container">
+
+<div class="input-box">
+
+<label>Location</label>
+
+<input
+type="text"
+id="location"
+placeholder="Enter Location">
+
+</div>
+
+<div class="input-box">
+
+<label>Roof Area (sq.ft)</label>
+
+<input
+type="number"
+id="roofArea">
+
+</div>
+
+<div class="input-box">
+
+<label>Roof Length (ft)</label>
+
+<input
+type="number"
+id="roofLength">
+
+</div>
+
+<div class="input-box">
+
+<label>Roof Width (ft)</label>
+
+<input
+type="number"
+id="roofWidth">
+
+</div>
+
+<div class="input-box">
+
+<label>Monthly Electricity Bill (₹)</label>
+
+<input
+type="number"
+id="monthlyBill">
+
+</div>
+
+<div class="input-box">
+
+<label>Monthly Consumption (Units)</label>
+
+<input
+type="number"
+id="monthlyUnits">
+
+</div>
+
+<button
+id="estimateBtn"
+class="main-btn">
+
+Generate AI Solar Plan
+
+</button>
+
+</div>
+
+<div class="result-card">
+
+<h3>Solar Recommendation</h3>
+
+<pre id="planOutput">
+
+Your AI recommendation will appear here...
+
+</pre>
+
+</div>
+
+</section>
+<!-- ================= SOLAR MANAGEMENT ================= -->
+
+<section id="management" class="page">
+
+<h2>Solar Management</h2>
+
+<div class="form-container">
+
+<div class="input-box">
+<label>Installer Name</label>
+<input type="text" id="installerName">
+</div>
+
+<div class="input-box">
+<label>Installation Date</label>
+<input type="date" id="installationDate">
+</div>
+
+<div class="input-box">
+<label>Warranty Available</label>
+<select id="warrantyAvailable">
+<option>Yes</option>
+<option>No</option>
+</select>
+</div>
+
+<div class="input-box">
+<label>Warranty Years</label>
+<input type="number" id="warrantyYears">
+</div>
+<div class="field">
+    <label>Number of Solar Panels Installed</label>
+    <input type="number"
+           id="panelCount"
+           placeholder="Enter number of solar panels"
+           min="1">
+</div>
+
+<div class="input-box">
+<label>Warranty Expiry Date</label>
+<input type="date" id="warrantyExpiry">
+</div>
+
+<div class="input-box">
+<label>Warranty Company</label>
+<input type="text" id="warrantyCompany">
+</div>
+
+<div class="input-box">
+<label>Warranty ID</label>
+<input type="text" id="warrantyId">
+</div>
+
+<div class="input-box">
+<label>Upload Warranty Document</label>
+<input type="file" id="warrantyFile">
+</div>
+
+<hr>
+
+<h3>Maintenance Schedule</h3>
+
+<div class="input-box">
+<label>Last Service Date</label>
+<input type="date" id="lastService">
+</div>
+
+<div class="input-box">
+<label>Next Service Date</label>
+<input type="date" id="nextService">
+</div>
+
+<div class="input-box">
+<label>Service Frequency</label>
+<select id="serviceFrequency">
+<option>3 Months</option>
+<option>6 Months</option>
+<option>1 Year</option>
+</select>
+</div>
+
+<div class="input-box">
+<label>Service Engineer</label>
+<input type="text" id="serviceEngineer">
+</div>
+
+<div class="input-box">
+<label>Service Status</label>
+<select id="serviceStatus">
+<option>Completed</option>
+<option>Pending</option>
+<option>In Progress</option>
+</select>
+</div>
+
+<div class="input-box">
+<label>Maintenance Notes</label>
+<textarea id="maintenanceNotes"></textarea>
+</div>
+
+<hr>
+
+<h3>Problem History</h3>
+
+<div class="input-box">
+<label>Problem Type</label>
+<input type="text" id="problemType">
+</div>
+
+<div class="input-box">
+<label>Problem Description</label>
+<textarea id="problemDescription"></textarea>
+</div>
+
+<div class="input-box">
+<label>Fixed Details</label>
+<textarea id="fixedDetails"></textarea>
+</div>
+
+<div class="input-box">
+<label>Upload Service Report</label>
+<input type="file" id="serviceReport">
+</div>
+
+<hr>
+
+<h3>Reminder System</h3>
+
+<div class="input-box">
+<label>Reminder Date</label>
+<input type="date" id="reminderDate">
+</div>
+
+<div class="input-box">
+<label>Reminder Message</label>
+<input type="text" id="reminderMessage">
+</div>
+
+<button
+type="button"
+id="addReminderBtn"
+class="main-btn">
+
+Add Reminder
+
+</button>
+
+<div id="reminderList">
+
+<p>No reminders added.</p>
+
+</div>
+
+<hr>
+
+<button
+type="button"
+id="saveManagementBtn"
+class="main-btn">
+
+Save Solar Management Details
+
+</button>
+
+</div>
+
+</section>
+<!-- ================= COMPLAINT MANAGEMENT ================= -->
+
+<section id="complaint" class="page">
+
+<h2>Complaint Management</h2>
+
+<div class="form-container">
+
+<div class="input-box">
+<label>Complaint ID</label>
+<input type="text" id="complaintId" readonly placeholder="Auto Generated">
+</div>
+
+<div class="input-box">
+<label>Complaint Type</label>
+<select id="complaintType">
+<option>Panel Cleaning</option>
+<option>Panel Damage</option>
+<option>Low Power Generation</option>
+<option>Inverter Failure</option>
+<option>Battery Issue</option>
+<option>Other</option>
+</select>
+</div>
+
+<div class="input-box">
+<label>Priority</label>
+<select id="priority">
+<option>Low</option>
+<option>Medium</option>
+<option>High</option>
+<option>Critical</option>
+</select>
+</div>
+
+<div class="input-box">
+<label>Technician Name</label>
+<input type="text" id="technicianName">
+</div>
+
+<div class="input-box">
+<label>Expected Resolution Date</label>
+<input type="date" id="resolutionDate">
+</div>
+
+<div class="input-box">
+<label>Complaint Status</label>
+<select id="complaintStatus">
+<option>Open</option>
+<option>In Progress</option>
+<option>Resolved</option>
+</select>
+</div>
+
+<div class="input-box">
+<label>Complaint Description</label>
+<textarea id="complaintDescription"></textarea>
+</div>
+
+<button type="button" id="saveComplaintBtn" class="main-btn">
+Save Complaint
+</button>
+
+</div>
+
+<div class="result-card">
+
+<h3>Complaint History</h3>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+<th>Type</th>
+<th>Status</th>
+<th>Priority</th>
+
+</tr>
+
+</thead>
+
+<tbody id="complaintTable">
+
+</tbody>
+
+</table>
+
+</div>
+
+</section>
+
+<!-- ================= AI ANALYTICS ================= -->
+
+<section id="analytics" class="page">
+
+<h2>AI Analytics Dashboard</h2>
+
+<div class="dashboard-cards">
+
+<div class="card">
+<h3>Today's Generation</h3>
+<h2 id="todayGeneration">0 kWh</h2>
+</div>
+
+<div class="card">
+<h3>Monthly Savings</h3>
+<h2 id="monthlySavings">₹0</h2>
+</div>
+
+<div class="card">
+<h3>Panel Efficiency</h3>
+<h2 id="efficiency">0%</h2>
+</div>
+
+<div class="card">
+<h3>Weather Prediction</h3>
+<h2 id="weatherPrediction">Sunny</h2>
+</div>
+
+</div>
+
+<button id="generateAnalyticsBtn" class="main-btn">
+Generate AI Analytics
+</button>
+
+<pre id="analyticsOutput">
+
+AI Analytics Report will appear here...
+
+</pre>
+
+</section>
+
+<!-- ================= CARBON FOOTPRINT ================= -->
+
+<section id="carbon" class="page">
+
+<h2>Carbon Footprint Calculator</h2>
+
+<div class="dashboard-cards">
+
+<div class="card">
+<h3>Annual Energy</h3>
+<h2 id="annualEnergy">0 kWh</h2>
+</div>
+
+<div class="card">
+<h3>CO₂ Saved</h3>
+<h2 id="co2Saved">0 Kg</h2>
+</div>
+
+<div class="card">
+<h3>Trees Equivalent</h3>
+<h2 id="treesSaved">0</h2>
+</div>
+
+<div class="card">
+<h3>Green Rating</h3>
+<h2 id="greenRating">A+</h2>
+</div>
+
+</div>
+
+<button id="carbonBtn" class="main-btn">
+
+Calculate Carbon Footprint
+
+</button>
+
+<pre id="carbonOutput">
+
+Carbon Report will appear here...
+
+</pre>
+
+</section>
+
+<footer>
+
+<p>
+
+© 2026 SolarSmart |
+AI Based Solar Planning, Management & Analytics System
+
+</p>
+
+</footer>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
